@@ -16,7 +16,10 @@ class BrowserPool {
     if (this.initialized) return;
 
     console.log('Launching browser...');
-    this.browser = await chromium.launch({ headless: true });
+    this.browser = await chromium.launch({
+      headless: true,
+      args: ['--single-process', '--no-sandbox', '--disable-setuid-sandbox']
+    });
 
     console.log(`Creating ${this.size} browser contexts...`);
     for (let i = 0; i < this.size; i++) {
